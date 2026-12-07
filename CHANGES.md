@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.6.8 (12/6/26)
+* Changed: Requires PHP 8.1 or newer.
+* Changed: Updated the plugin updater to version 6.0.
+* Fixed: [Security] Improved security when rendering content.
+
 ## 1.6.7 (5/27/26)
 * Changed: Updated the updater for PHP 8.4 support.
 
