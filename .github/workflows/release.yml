@@ -1,0 +1,39 @@
+# Creates the GitHub Release when a version tag is pushed, using the
+# annotated tag's message (the version's CHANGES.md entry) as the notes.
+# Paid plugins only: their update checker serves the latest Release and
+# ignores newer tags, so a tag without a Release never reaches sites.
+name: Release
+
+on:
+  push:
+    tags:
+      - '[0-9]+.[0-9]+.[0-9]+'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: ${{ github.ref_name }}
+    steps:
+      - name: Create the Release unless it already exists
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release $TAG already exists."
+            exit 0
+          fi
+          ref="repos/$GH_REPO/git/ref/tags/$TAG"
+          type="$(gh api "$ref" --jq '.object.type')"
+          if [ "$type" != "tag" ]; then
+            echo "::error::$TAG is not an annotated tag."
+            exit 1
+          fi
+          sha="$(gh api "$ref" --jq '.object.sha')"
+          gh api "repos/$GH_REPO/git/tags/$sha" \
+            --jq '.message' > "$RUNNER_TEMP/notes.md"
+          gh release create "$TAG" --verify-tag \
+            --title "$TAG" --notes-file "$RUNNER_TEMP/notes.md"
