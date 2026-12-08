@@ -1,0 +1,67 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Function get_field not found\.$#'
+			identifier: function.notFound
+			count: 4
+			path: blocks/table-of-contents/block.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(array The field data\.\)\: Unexpected token "The", expected variable at offset 80 on line 6$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: classes/class-settings.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(array The field data\.\)\: Unexpected token "The", expected variable at offset 86 on line 6$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: classes/class-settings.php
+
+		-
+			message: '#^Call to an undefined method DOMNameSpaceNode\|DOMNode\:\:setAttribute\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: classes/class-table-of-contents.php
+
+		-
+			message: '#^Constant MAI_TABLE_OF_CONTENTS_PLUGIN_DIR not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: classes/class-table-of-contents.php
+
+		-
+			message: '#^Constant MAI_TABLE_OF_CONTENTS_PLUGIN_URL not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: classes/class-table-of-contents.php
+
+		-
+			message: '#^PHPDoc tag @param references unknown parameter\: \$id$#'
+			identifier: parameter.notFound
+			count: 1
+			path: classes/class-table-of-contents.php
+
+		-
+			message: '#^Constant MAI_TABLE_OF_CONTENTS_CLASSES_DIR not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: mai-table-of-contents.php
+
+		-
+			message: '#^Constant MAI_TABLE_OF_CONTENTS_INCLUDES_DIR not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: mai-table-of-contents.php
+
+		-
+			message: '#^Constant MAI_TABLE_OF_CONTENTS_PLUGIN_DIR not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: mai-table-of-contents.php
+
+		-
+			message: '#^Static property Mai_Table_Of_Contents_Plugin\:\:\$instance \(Mai_Table_Of_Contents_Plugin\) in isset\(\) is not nullable\.$#'
+			identifier: isset.property
+			count: 1
+			path: mai-table-of-contents.php
