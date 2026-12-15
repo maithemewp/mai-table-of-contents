@@ -6,6 +6,7 @@
  * Description:     Automatically create a table of contents from headings in your posts.
  * Version:         1.6.8
  * Requires PHP:    8.1
+ * Tested up to:    7.2
  *
  * Author:          BizBudding
  * Author URI:      https://bizbudding.com
